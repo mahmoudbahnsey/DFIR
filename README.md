@@ -1,8 +1,8 @@
-# Incident Investigator
+﻿# Incident Investigator
 
-**CET332 – Project 11 · Digital Forensics and Incident Response**
+**Digital Forensics and Incident Response**
 
-A desktop GUI application that runs on Kali Linux to investigate a simulated attack against a Metasploitable 2 target. It collects evidence over SSH, captures network traffic, reconstructs a timeline, and produces a full incident report in HTML and PDF — all from a single window.
+A desktop GUI application that runs on Kali Linux to investigate a simulated attack against a Metasploitable 2 target. It collects evidence over SSH, captures network traffic, reconstructs a timeline, and produces a full incident report in HTML and PDF â€” all from a single window.
 
 ---
 
@@ -10,7 +10,7 @@ A desktop GUI application that runs on Kali Linux to investigate a simulated att
 
 | Capability | Detail |
 |---|---|
-| **Evidence collection** | Volatile data first (RFC 3227): connections, processes, sessions — then system state, logs, file hashes |
+| **Evidence collection** | Volatile data first (RFC 3227): connections, processes, sessions â€” then system state, logs, file hashes |
 | **Chain of custody** | Hash-chained JSONL log; every file sealed with SHA-256 at the moment of collection |
 | **Network analysis** | Reads the PCAP with no external dependencies; detects port scans, brute force, vsftpd backdoor, reverse shells, and unexpected connections |
 | **Log analysis** | Parses `auth.log`, vsftpd log, and Apache access log; correlates events by time and source IP |
@@ -25,7 +25,7 @@ A desktop GUI application that runs on Kali Linux to investigate a simulated att
 
 ## Screenshots
 
-> _Run the application and use **Attacks (lab) → Run all attacks**, then **Finish steps 4–8**, then **Open report** to see all features._
+> _Run the application and use **Attacks (lab) â†’ Run all attacks**, then **Finish steps 4â€“8**, then **Open report** to see all features._
 
 ---
 
@@ -83,14 +83,14 @@ bash run.sh
 | 7 | **Analyse** | Rebuilds the timeline and derives findings from logs, PCAP, and baseline diffs |
 | 8 | **Generate report** | Writes `Incident_Report_<CaseID>.html` (and `.pdf` if reportlab is installed) |
 
-**Shortcut:** press **Finish steps 4 to 8** to run steps 4–8 in sequence after completing the attack simulation.
+**Shortcut:** press **Finish steps 4 to 8** to run steps 4â€“8 in sequence after completing the attack simulation.
 
 ### Simulate an attack (Attacks tab)
 
 1. Fill in the server IP and SSH credentials.
 2. Click **Start capture** (step 3).
 3. Open the **Attacks (lab)** tab.
-4. Click **Run all attacks** — or choose a single attack from the dropdown and click **Run attack**.
+4. Click **Run all attacks** â€” or choose a single attack from the dropdown and click **Run attack**.
 
 Attacks performed, in order:
 
@@ -107,9 +107,9 @@ Attacks performed, in order:
 
 ### Bonus features
 
-**Live war room** — open it after starting the capture to see alerts appear in real time on a network map. Press **F11** for full screen.
+**Live war room** â€” open it after starting the capture to see alerts appear in real time on a network map. Press **F11** for full screen.
 
-**Incident replay** — after running the analysis (step 7), replay the incident frame by frame. Click any event to see the original log line and the SHA-256 of its evidence file. Use Space to pause, the speed button to change playback rate, and click the timeline bar to scrub.
+**Incident replay** â€” after running the analysis (step 7), replay the incident frame by frame. Click any event to see the original log line and the SHA-256 of its evidence file. Use Space to pause, the speed button to change playback rate, and click the timeline bar to scrub.
 
 ---
 
@@ -117,34 +117,34 @@ Attacks performed, in order:
 
 ```
 .
-├── app.py                  # Main window (Tkinter)
-├── warroom.py              # Live war room and incident replay window
-├── finish.py               # CLI fallback: runs steps 4–8 without the GUI
-├── run.sh                  # Launch wrapper (adds sudo for tcpdump)
-├── setup.sh                # One-time dependency installer
-├── forensics/
-│   ├── case.py             # Case folder, evidence store, hash-chained custody log
-│   ├── collect.py          # SSH evidence collection and tcpdump capture
-│   ├── analyze.py          # Log parsing, network analysis, host diffing, findings
-│   ├── pcap.py             # Pure-Python pcap reader (no libpcap dependency)
-│   ├── live.py             # Real-time packet detector and replay model
-│   ├── attack.py           # Lab attack simulation helpers
-│   └── report.py           # HTML and PDF report builder
-├── tests/
-│   └── test_all.py         # 24 unit tests (no live network, no real case needed)
-├── cases/
-│   └── <Case ID>/          # Created per investigation
-│       ├── case.json
-│       ├── custody.jsonl
-│       ├── analysis.json
-│       ├── Incident_Report_<ID>.html
-│       └── evidence/
-│           ├── baseline/
-│           ├── volatile/
-│           ├── system/
-│           ├── logs/
-│           └── network/
-└── vendor/                 # Bundled reportlab (PDF fallback)
+â”œâ”€â”€ app.py                  # Main window (Tkinter)
+â”œâ”€â”€ warroom.py              # Live war room and incident replay window
+â”œâ”€â”€ finish.py               # CLI fallback: runs steps 4â€“8 without the GUI
+â”œâ”€â”€ run.sh                  # Launch wrapper (adds sudo for tcpdump)
+â”œâ”€â”€ setup.sh                # One-time dependency installer
+â”œâ”€â”€ forensics/
+â”‚   â”œâ”€â”€ case.py             # Case folder, evidence store, hash-chained custody log
+â”‚   â”œâ”€â”€ collect.py          # SSH evidence collection and tcpdump capture
+â”‚   â”œâ”€â”€ analyze.py          # Log parsing, network analysis, host diffing, findings
+â”‚   â”œâ”€â”€ pcap.py             # Pure-Python pcap reader (no libpcap dependency)
+â”‚   â”œâ”€â”€ live.py             # Real-time packet detector and replay model
+â”‚   â”œâ”€â”€ attack.py           # Lab attack simulation helpers
+â”‚   â””â”€â”€ report.py           # HTML and PDF report builder
+â”œâ”€â”€ tests/
+â”‚   â””â”€â”€ test_all.py         # 31 unit tests (no live network, no real case needed)
+â”œâ”€â”€ cases/
+â”‚   â””â”€â”€ <Case ID>/          # Created per investigation
+â”‚       â”œâ”€â”€ case.json
+â”‚       â”œâ”€â”€ custody.jsonl
+â”‚       â”œâ”€â”€ analysis.json
+â”‚       â”œâ”€â”€ Incident_Report_<ID>.html
+â”‚       â””â”€â”€ evidence/
+â”‚           â”œâ”€â”€ baseline/
+â”‚           â”œâ”€â”€ volatile/
+â”‚           â”œâ”€â”€ system/
+â”‚           â”œâ”€â”€ logs/
+â”‚           â””â”€â”€ network/
+â””â”€â”€ vendor/                 # Bundled reportlab (PDF fallback)
 ```
 
 ---
@@ -155,7 +155,7 @@ Attacks performed, in order:
 python3 -m pytest tests/ -v
 ```
 
-Or use the **Run self-tests** button in the sidebar. The 24 tests use hand-crafted samples in a temporary directory and do not touch any real case or network interface.
+Or use the **Run self-tests** button in the sidebar. The 31 tests use hand-crafted samples in a temporary directory and do not touch any real case or network interface.
 
 ---
 
@@ -178,10 +178,10 @@ It seals the capture if needed, collects host evidence (prompts for the SSH pass
 | Simulated incident description | Report section 2 (enter in the Exercise tab) |
 | Lab topology and affected systems | Report section 3 |
 | Evidence collection plan / methodology | Report section 4 |
-| Logs, artifacts and collection | Step 5 · Report appendix A |
-| Evidence handling / chain of custody | Step 6 · Report appendix B |
-| Prepared incident simulation | Attacks (lab) tab → Run all attacks |
-| Log and traffic analysis | Step 7 · Report sections 5 and 7 |
+| Logs, artifacts and collection | Step 5 Â· Report appendix A |
+| Evidence handling / chain of custody | Step 6 Â· Report appendix B |
+| Prepared incident simulation | Attacks (lab) tab â†’ Run all attacks |
+| Log and traffic analysis | Step 7 Â· Report sections 5 and 7 |
 | Timeline | Report section 6 |
 | Indicators of compromise | Report section 8 |
 | Root cause and impact | Report section 9 |
@@ -200,14 +200,15 @@ It seals the capture if needed, collects host evidence (prompts for the SSH pass
 
 ## Standards followed
 
-- **NIST SP 800-86** — Guide to Integrating Forensic Techniques into Incident Response
-- **NIST SP 800-61** — Computer Security Incident Handling Guide
-- **ISO/IEC 27037** — Guidelines for identification, collection, acquisition and preservation of digital evidence
-- **RFC 3227** — Guidelines for Evidence Collection and Archiving (order of volatility)
-- **MITRE ATT&CK** — Technique tagging for every finding
+- **NIST SP 800-86** â€” Guide to Integrating Forensic Techniques into Incident Response
+- **NIST SP 800-61** â€” Computer Security Incident Handling Guide
+- **ISO/IEC 27037** â€” Guidelines for identification, collection, acquisition and preservation of digital evidence
+- **RFC 3227** â€” Guidelines for Evidence Collection and Archiving (order of volatility)
+- **MITRE ATT&CK** â€” Technique tagging for every finding
 
 ---
 
 ## License
 
 For educational use in the CET332 course laboratory only. All attack features are restricted to private lab addresses by design.
+

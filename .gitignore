@@ -1,0 +1,43 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+
+# DFIR investigation data
+cases/
+
+# Generated reports
+Incident_Report_*.html
+Incident_Report_*.pdf
+
+# Temporary files
+*.tmp
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Python cache and test artifacts
+.pytest_cache/
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Local presentation files
+Presentation_Script.docx
+Presentation_Script.txt
+
+# Coverage and tooling
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
