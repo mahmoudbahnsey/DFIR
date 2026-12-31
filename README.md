@@ -1,214 +1,340 @@
-﻿# Incident Investigator
+ # Incident Investigator
 
-**Digital Forensics and Incident Response**
+### Digital Forensics & Incident Response Platform
 
-A desktop GUI application that runs on Kali Linux to investigate a simulated attack against a Metasploitable 2 target. It collects evidence over SSH, captures network traffic, reconstructs a timeline, and produces a full incident report in HTML and PDF â€” all from a single window.
+**A Python-based desktop application for investigating simulated cyber incidents, collecting digital evidence, verifying evidence integrity, and reconstructing attack timelines.**
+
+Incident Investigator is a desktop DFIR application built with Python and Tkinter, designed to support practical digital forensics and incident response investigations in an isolated cybersecurity laboratory.
+
+The application connects to a Metasploitable 2 target over SSH, captures network traffic, collects system artifacts, analyzes logs, identifies suspicious activity, and generates structured investigation reports in HTML and PDF formats.
+
+It brings the essential stages of a digital forensic investigation into one interface — from evidence acquisition and preservation to analysis, timeline reconstruction, and reporting.
+
+> **Project:** CET332 – Digital Forensics and Incident Investigation  
+> **Platform:** Kali Linux  
+> **Target:** Metasploitable 2  
+> **Language:** Python 3
 
 ---
 
-## Overview
+## Key Features
 
-| Capability | Detail |
+| Feature | Description |
 |---|---|
-| **Evidence collection** | Volatile data first (RFC 3227): connections, processes, sessions â€” then system state, logs, file hashes |
-| **Chain of custody** | Hash-chained JSONL log; every file sealed with SHA-256 at the moment of collection |
-| **Network analysis** | Reads the PCAP with no external dependencies; detects port scans, brute force, vsftpd backdoor, reverse shells, and unexpected connections |
-| **Log analysis** | Parses `auth.log`, vsftpd log, and Apache access log; correlates events by time and source IP |
-| **Host comparison** | Diffs accounts, cron jobs, setuid programs, and file hashes against the pre-attack baseline |
-| **MITRE ATT&CK** | Every finding is tagged (e.g. T1110, T1190, T1571) |
-| **Report** | 12-section HTML + PDF report covering methodology, findings, timeline, IOCs, root cause, and recommendations |
-| **Attack simulation** | Built-in lab attacks (port scan, web scan, vsftpd exploit, SSH brute force, backdoor account, SUID shell, cron job, listener) so there are real artifacts to investigate |
-| **Live war room** | Real-time alert overlay drawn on a network map while capture is running |
-| **Incident replay** | Re-play the finished investigation like a video; click any event to see the raw log line and its SHA-256 |
+| **Automated Evidence Collection** | Collects volatile information first, followed by system information, authentication logs, and file hashes, following the order-of-volatility principle. |
+| **Evidence Integrity Verification** | Calculates SHA-256 hashes for collected evidence and detects unauthorized modifications. |
+| **Chain of Custody** | Maintains a hash-chained JSONL custody log to preserve an auditable record of evidence handling. |
+| **Network Forensics** | Analyzes PCAP files to identify suspicious connections, scanning activity, brute-force patterns, and other network indicators. |
+| **Log Analysis** | Parses authentication, FTP, and Apache logs and correlates relevant events by timestamp and source IP. |
+| **Host Baseline Comparison** | Compares system state before and after an incident, including accounts, scheduled tasks, SUID programs, and file hashes. |
+| **MITRE ATT&CK Mapping** | Associates identified findings with relevant MITRE ATT&CK technique identifiers. |
+| **Incident Timeline** | Reconstructs investigation events using collected logs and network evidence. |
+| **Automated Reporting** | Generates structured HTML and PDF reports containing findings, evidence references, timelines, IOCs, and recommendations. |
+| **Attack Simulation** | Provides controlled laboratory attack scenarios to generate artifacts for forensic investigation. |
+| **Live War Room** | Displays real-time network activity and investigation alerts during packet capture. |
+| **Incident Replay** | Replays analyzed events and allows investigators to inspect original log entries and associated evidence hashes. |
 
 ---
 
-## Screenshots
+## Application Screenshots
 
-> _Run the application and use **Attacks (lab) â†’ Run all attacks**, then **Finish steps 4â€“8**, then **Open report** to see all features._
+Screenshots will be added here to demonstrate the application's interface and major investigation features.
+
+Suggested screenshots:
+
+- Main investigation dashboard
+- Evidence collection interface
+- Attack simulation tab
+- Live War Room
+- Incident Timeline and Replay
+- Final HTML/PDF investigation report
 
 ---
 
-## Requirements
+## Technology Stack
 
-| Requirement | Notes |
+| Technology | Purpose |
 |---|---|
-| Kali Linux (or any Debian/Ubuntu) | Tested on Kali 2024+ |
-| Python 3.10+ | Included in Kali |
-| `tcpdump` | Needs `sudo`; installed by `setup.sh` |
-| `ssh` client | Installed by `setup.sh` |
-| `python3-reportlab` _(optional)_ | PDF output; installed by `setup.sh` |
-| Metasploitable 2 VM | Target for the lab exercise |
-
-The target **must** be a private IPv4 address in an isolated Host-Only network. The application enforces this check and will refuse to touch any public address.
+| Python 3.10+ | Core application and analysis logic |
+| Tkinter | Desktop graphical user interface |
+| SSH | Remote evidence collection |
+| tcpdump | Network traffic capture |
+| PCAP | Network evidence storage and analysis |
+| SHA-256 | Evidence integrity verification |
+| ReportLab | PDF report generation |
+| HTML/CSS | Investigation report presentation |
+| pytest | Automated testing |
+| MITRE ATT&CK | Threat technique classification |
 
 ---
 
-## Setup
+## System Requirements
 
-Run once after cloning:
+- Kali Linux (recommended), Debian, or Ubuntu.
+- Python 3.10 or later.
+- `tcpdump`.
+- OpenSSH client.
+- Tkinter.
+- Pillow.
+- Metasploitable 2 virtual machine.
+- An isolated Host-Only virtual network.
+
+**Important:** The application is designed for private IPv4 laboratory targets. Private IP addressing alone does not guarantee network isolation. Configure the virtual network as Host-Only and ensure the target cannot access external networks.
+
+---
+
+## Installation & Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/mahmoudbahnsey/DFIR.git
+cd DFIR
+```
+
+### 2. Install Dependencies
+
+Run the setup script:
 
 ```bash
 bash setup.sh
 ```
 
-Then configure networking:
+The script installs the required system packages and prepares the application launcher.
 
-1. Put Kali and Metasploitable 2 on the same **Host-Only** network adapter.
-2. Disable internet access on Metasploitable 2.
-3. Take a **snapshot** of Metasploitable 2 before every exercise run.
+### 3. Configure the Laboratory
 
----
+Before starting an investigation:
 
-## Usage
+1. Configure Kali Linux and Metasploitable 2 to use the same Host-Only network.
+2. Disable external network access for the target.
+3. Verify that the target is reachable from the investigator machine.
+4. Take a clean VM snapshot before each exercise.
+5. Use a separate investigation Case ID for every experiment.
 
-### Start the application
+### 4. Launch the Application
 
 ```bash
 bash run.sh
 ```
 
-> `sudo` is required only for `tcpdump`. Case files are handed back to your user on exit.
+Root privileges are requested by the launcher for packet capture operations that require elevated permissions.
 
-### Workflow (the eight sidebar steps)
+---
 
-| Step | Button | What it does |
+## Investigation Workflow
+
+The application provides an eight-step investigation workflow.
+
+| Step | Operation | Description |
 |---|---|---|
-| 1 | **Test connection** | SSH into the target as root via `sudo`, measures clock drift |
-| 2 | **Take baseline** | Records open ports, accounts, cron, setuid programs, and file hashes _before_ the attack |
-| 3 | **Start capture** | Starts `tcpdump` on the selected interface, filtered to the target IP |
-| 4 | **Stop capture** | Stops `tcpdump` and seals the PCAP with SHA-256 |
-| 5 | **Collect evidence** | Pulls volatile state and logs over SSH; nothing on the target is modified |
-| 6 | **Verify integrity** | Checks every evidence file against its stored SHA-256 and validates the custody chain |
-| 7 | **Analyse** | Rebuilds the timeline and derives findings from logs, PCAP, and baseline diffs |
-| 8 | **Generate report** | Writes `Incident_Report_<CaseID>.html` (and `.pdf` if reportlab is installed) |
+| 1 | **Test Connection** | Establishes an SSH connection and checks target connectivity and clock difference. |
+| 2 | **Take Baseline** | Records the initial system state before the simulated incident. |
+| 3 | **Start Capture** | Starts packet capture using tcpdump on the selected interface. |
+| 4 | **Stop Capture** | Stops packet capture and seals the resulting PCAP evidence. |
+| 5 | **Collect Evidence** | Acquires volatile information, system artifacts, and relevant logs over SSH. |
+| 6 | **Verify Integrity** | Validates evidence hashes and the chain-of-custody records. |
+| 7 | **Analyze** | Correlates logs, network traffic, and baseline differences to identify suspicious activity. |
+| 8 | **Generate Report** | Produces a structured investigation report in HTML and PDF formats where PDF support is available. |
 
-**Shortcut:** press **Finish steps 4 to 8** to run steps 4â€“8 in sequence after completing the attack simulation.
+**Workflow shortcut:** The application provides a **Finish Steps 4–8** option to complete the remaining investigation stages after the laboratory exercise.
 
-### Simulate an attack (Attacks tab)
+---
 
-1. Fill in the server IP and SSH credentials.
-2. Click **Start capture** (step 3).
+## Laboratory Attack Simulation
+
+The project includes controlled attack simulation features to generate realistic artifacts for forensic analysis.
+
+Available scenarios include:
+
+- Network port scanning.
+- Web vulnerability scanning.
+- vsftpd 2.3.4 backdoor simulation.
+- SSH brute-force simulation.
+- Unauthorized account creation.
+- SUID permission modification.
+- Scheduled task manipulation.
+- Unexpected network listener simulation.
+
+### Simulation Procedure
+
+1. Configure the target IP and SSH credentials.
+2. Start network capture.
 3. Open the **Attacks (lab)** tab.
-4. Click **Run all attacks** â€” or choose a single attack from the dropdown and click **Run attack**.
+4. Select an individual scenario or use **Run All Attacks**.
+5. Complete the evidence collection and analysis workflow.
+6. Review the resulting findings and investigation report.
 
-Attacks performed, in order:
-
-- Port scan (nmap or fallback connect scan)
-- Web vulnerability scan (scanner User-Agent + SQLi, path traversal, XSS, command injection)
-- vsftpd 2.3.4 backdoor exploit (CVE-2011-2523)
-- SSH brute force (repeated failed logins)
-- Backdoor root account (`useradd`)
-- SUID root shell at `/tmp/rootsh`
-- Malicious cron job
-- Backdoor listener on port 1337
-
-> All attack helpers check the target with `check_target()` first. Only private RFC-1918 addresses are accepted.
-
-### Bonus features
-
-**Live war room** â€” open it after starting the capture to see alerts appear in real time on a network map. Press **F11** for full screen.
-
-**Incident replay** â€” after running the analysis (step 7), replay the incident frame by frame. Click any event to see the original log line and the SHA-256 of its evidence file. Use Space to pause, the speed button to change playback rate, and click the timeline bar to scrub.
+> **Safety restriction:** Attack simulation features are intended exclusively for authorized, isolated laboratory environments. Never run them against public IP addresses, production systems, or systems without explicit authorization.
 
 ---
 
-## Project structure
+## Bonus Features
 
-```
-.
-â”œâ”€â”€ app.py                  # Main window (Tkinter)
-â”œâ”€â”€ warroom.py              # Live war room and incident replay window
-â”œâ”€â”€ finish.py               # CLI fallback: runs steps 4â€“8 without the GUI
-â”œâ”€â”€ run.sh                  # Launch wrapper (adds sudo for tcpdump)
-â”œâ”€â”€ setup.sh                # One-time dependency installer
-â”œâ”€â”€ forensics/
-â”‚   â”œâ”€â”€ case.py             # Case folder, evidence store, hash-chained custody log
-â”‚   â”œâ”€â”€ collect.py          # SSH evidence collection and tcpdump capture
-â”‚   â”œâ”€â”€ analyze.py          # Log parsing, network analysis, host diffing, findings
-â”‚   â”œâ”€â”€ pcap.py             # Pure-Python pcap reader (no libpcap dependency)
-â”‚   â”œâ”€â”€ live.py             # Real-time packet detector and replay model
-â”‚   â”œâ”€â”€ attack.py           # Lab attack simulation helpers
-â”‚   â””â”€â”€ report.py           # HTML and PDF report builder
-â”œâ”€â”€ tests/
-â”‚   â””â”€â”€ test_all.py         # 31 unit tests (no live network, no real case needed)
-â”œâ”€â”€ cases/
-â”‚   â””â”€â”€ <Case ID>/          # Created per investigation
-â”‚       â”œâ”€â”€ case.json
-â”‚       â”œâ”€â”€ custody.jsonl
-â”‚       â”œâ”€â”€ analysis.json
-â”‚       â”œâ”€â”€ Incident_Report_<ID>.html
-â”‚       â””â”€â”€ evidence/
-â”‚           â”œâ”€â”€ baseline/
-â”‚           â”œâ”€â”€ volatile/
-â”‚           â”œâ”€â”€ system/
-â”‚           â”œâ”€â”€ logs/
-â”‚           â””â”€â”€ network/
-â””â”€â”€ vendor/                 # Bundled reportlab (PDF fallback)
+### Live War Room
+
+The Live War Room provides a real-time visualization of network activity while packet capture is running.
+
+It displays investigation alerts on a network map and provides a dedicated monitoring interface.
+
+- Real-time packet monitoring.
+- Suspicious activity alerts.
+- Network activity visualization.
+- Full-screen mode using F11.
+
+### Incident Replay
+
+Incident Replay allows investigators to review the reconstructed incident timeline after analysis.
+
+Features include:
+
+- Frame-by-frame event playback.
+- Event selection and inspection.
+- Original log-line inspection.
+- Associated evidence SHA-256 references.
+- Playback speed controls.
+- Timeline navigation and scrubbing.
+- Pause and resume controls.
+
+---
+
+## Project Structure
+
+```text
+DFIR/
+│
+├── app.py                  # Main Tkinter application
+├── warroom.py              # Live War Room and Incident Replay
+├── finish.py               # Command-line investigation fallback
+├── run.sh                  # Application launcher
+├── setup.sh                # Dependency installation script
+│
+├── forensics/
+│   ├── __init__.py
+│   ├── case.py              # Case management and chain of custody
+│   ├── collect.py           # SSH evidence collection and packet capture
+│   ├── analyze.py           # Log analysis and host comparison
+│   ├── pcap.py              # Pure-Python PCAP reader
+│   ├── live.py              # Live detection and replay engine
+│   ├── attack.py            # Laboratory attack simulation
+│   ├── report.py            # HTML and PDF report generation
+│   └── askpass.sh           # SSH authentication helper
+│
+├── tests/
+│   └── test_all.py          # Automated unit tests
+│
+├── vendor/                  # Bundled third-party dependencies
+│
+├── cases/                   # Local investigation data (not committed)
+│
+├── .gitignore
+└── README.md
 ```
 
 ---
 
-## Running the self-tests
+## Running Automated Tests
+
+The project includes **31 automated unit tests** covering the main investigation components.
+
+Run the test suite using:
 
 ```bash
 python3 -m pytest tests/ -v
 ```
 
-Or use the **Run self-tests** button in the sidebar. The 31 tests use hand-crafted samples in a temporary directory and do not touch any real case or network interface.
+The tests use controlled sample data and temporary directories to validate application behavior without requiring a live investigation target or real network capture.
+
+### Test Coverage
+
+| Component | Tested Functionality |
+|---|---|
+| Chain of Custody | Hash validation, tampering detection, evidence preservation |
+| Evidence Collection | Collection workflow, target validation, password handling |
+| Forensic Analysis | Log parsing, network rules, host comparison, event correlation |
+| Live Monitoring | Alert detection, normal traffic handling, incident replay |
+| Reporting | Report sections, evidence handling, HTML escaping |
+| Attack Simulation | Target restrictions, simulation behavior, validation |
+
+**Latest local test result:** 31 passed.
 
 ---
 
-## CLI fallback
+## Command-Line Fallback
 
-If the GUI is unavailable or stuck, `finish.py` can complete an existing investigation from the terminal:
+The project also provides a CLI fallback for completing an existing investigation without using the graphical interface.
+
+Example:
 
 ```bash
 python3 finish.py IR-2026-001
 ```
 
-It seals the capture if needed, collects host evidence (prompts for the SSH password), verifies integrity, runs the analysis, and writes the report.
+The command-line workflow can complete the remaining investigation stages, including evidence collection, integrity verification, analysis, and report generation.
 
 ---
 
-## Deliverable mapping
+## Investigation Deliverables
 
-| Project requirement | Where to find it |
+The application supports the major deliverables of the CET332 Digital Forensics project.
+
+| Project Requirement | Application Component |
 |---|---|
-| Simulated incident description | Report section 2 (enter in the Exercise tab) |
-| Lab topology and affected systems | Report section 3 |
-| Evidence collection plan / methodology | Report section 4 |
-| Logs, artifacts and collection | Step 5 Â· Report appendix A |
-| Evidence handling / chain of custody | Step 6 Â· Report appendix B |
-| Prepared incident simulation | Attacks (lab) tab â†’ Run all attacks |
-| Log and traffic analysis | Step 7 Â· Report sections 5 and 7 |
-| Timeline | Report section 6 |
-| Indicators of compromise | Report section 8 |
-| Root cause and impact | Report section 9 |
-| Recommendations | Report section 10 |
+| Simulated incident description | Exercise tab and Report Section 2 |
+| Laboratory topology and affected systems | Report Section 3 |
+| Evidence collection methodology | Report Section 4 |
+| Collected logs and artifacts | Collection workflow and Appendix A |
+| Evidence preservation and custody | Integrity verification and Appendix B |
+| Simulated incident execution | Attacks (lab) tab |
+| Network and log analysis | Analysis workflow and Report Sections 5 and 7 |
+| Incident timeline reconstruction | Timeline and Report Section 6 |
+| Indicators of Compromise | Report Section 8 |
+| Root cause and impact assessment | Report Section 9 |
+| Recommendations | Report Section 10 |
 
 ---
 
-## Security notes
+## Security & Evidence Handling
 
-- The SSH password is kept in memory only and never written to disk or logged.
-- Evidence files are made read-only (`chmod 444`) immediately after collection.
-- The custody log is hash-chained: any modification to an entry or to an evidence file is detected by **Verify integrity**.
-- Attack helpers only accept private RFC-1918 IPv4 addresses (enforced in `collect.check_target()`).
+Evidence preservation and investigation integrity are central to this project.
 
----
+The application incorporates the following security-related measures:
 
-## Standards followed
+- SSH credentials are intended to remain in application memory rather than being stored in investigation files.
+- Evidence files are protected against accidental modification using read-only permissions after collection.
+- SHA-256 hashes are used to verify evidence integrity.
+- A hash-chained custody log helps detect unauthorized changes to recorded custody entries.
+- Attack simulation includes private IPv4 target validation.
+- Investigation data is organized by Case ID to help prevent evidence from different investigations from being mixed.
 
-- **NIST SP 800-86** â€” Guide to Integrating Forensic Techniques into Incident Response
-- **NIST SP 800-61** â€” Computer Security Incident Handling Guide
-- **ISO/IEC 27037** â€” Guidelines for identification, collection, acquisition and preservation of digital evidence
-- **RFC 3227** â€” Guidelines for Evidence Collection and Archiving (order of volatility)
-- **MITRE ATT&CK** â€” Technique tagging for every finding
+**Operational note:** These controls support forensic evidence handling but do not replace secure laboratory configuration, independent evidence preservation, or formal chain-of-custody procedures.
 
 ---
 
-## License
+## Standards & References
 
-For educational use in the CET332 course laboratory only. All attack features are restricted to private lab addresses by design.
+The project is informed by established digital forensics and incident response references:
 
+- **NIST SP 800-86** – Guide to Integrating Forensic Techniques into Incident Response.
+- **NIST SP 800-61** – Computer Security Incident Handling Guide.
+- **ISO/IEC 27037** – Guidelines for identification, collection, acquisition, and preservation of digital evidence.
+- **RFC 3227** – Guidelines for Evidence Collection and Archiving.
+- **MITRE ATT&CK** – Knowledge base of adversary tactics and techniques.
+
+---
+
+## Educational Use
+
+This project was developed for educational and laboratory purposes as part of the CET332 Digital Forensics and Incident Investigation course.
+
+All attack simulation activities must be restricted to authorized, isolated laboratory environments.
+
+**This section describes the intended educational use of the project; it is not a formal open-source software license.**
+
+---
+
+## Author
+
+**Incident Investigator – Digital Forensics & Incident Response**
+
+Developed as an academic cybersecurity project focused on practical digital forensic investigation, evidence integrity, incident analysis, and reporting.
